@@ -1,43 +1,67 @@
+
+# ==============================
 # Python
+# ==============================
 __pycache__/
 *.py[cod]
 *.so
+*.log
 
+# ==============================
 # Virtual Environment
+# ==============================
 venv/
 .venv/
 env/
 ENV/
 
+# ==============================
 # Django
-*.log
+# ==============================
 db.sqlite3
 db.sqlite3-journal
-.env
 media/
+staticfiles/
 
+# ==============================
+# Environment & Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+.secret_key
+.db_password
+
+# ==============================
 # React / Node
+# ==============================
 node_modules/
 dist/
+build/
 .env.local
 .env.*.local
 
+# ==============================
 # IDE
+# ==============================
 .vscode/
 .idea/
 
+# ==============================
 # Testing
+# ==============================
 .pytest_cache/
 .coverage
 htmlcov/
 
-# Build
-build/
+# ==============================
+# Python Build
+# ==============================
 *.egg-info/
 
-.db_password
-.secret_key
-venv/
-node_modules/
-__pycache__/
-db.sqlite3
+# ==============================
+# OS Files
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -30,6 +30,7 @@ const SignUp = () => {
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const filled = FIELDS.filter((f) => !check(f.name, data)).length;
   const pass = data.password || "";
@@ -41,12 +42,38 @@ const SignUp = () => {
     setError("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setTouched(Object.fromEntries(FIELDS.map((f) => [f.name, true])));
     if (filled < FIELDS.length) return setError("Please correct the highlighted fields.");
-    // TODO: call the Django signup API here
-    setDone(true);
+    setError("");
+    setLoading(true);
+    try {
+      const res = await fetch("http://127.0.0.1:8000/api/signup/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          full_name: data.fullName,
+          garage_name: data.garage,
+          email: data.email.trim().toLowerCase(),
+          mobile: data.mobile,
+          password: data.password,
+        }),
+      });
+      if (!res.ok) {
+        const errors = await res.json();
+        return setError(
+          Object.entries(errors)
+            .map(([field, messages]) => `${field}: ${[].concat(messages).join(" ")}`)
+            .join(" | ")
+        );
+      }
+      setDone(true);
+    } catch {
+      setError("Could not reach the server. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -71,9 +98,9 @@ const SignUp = () => {
               <circle cx="26" cy="26" r="24" />
               <path d="M15 27l8 8 15-17" />
             </svg>
-            <h1>Details verified</h1>
-            <p>Account creation is not connected to the server yet.</p>
-            <Link to="/">Back to home</Link>
+            <h1>Account created</h1>
+            <p>You can now log in to your garage.</p>
+            <Link to="/login">Go to Login</Link>
           </div>
         ) : (
           <form className={`su-card ${error ? "shake" : ""}`} onSubmit={handleSubmit} noValidate>
@@ -103,7 +130,9 @@ const SignUp = () => {
             </div>
 
             {error && <p className="su-error" role="alert">{error}</p>}
-            <button type="submit" className="su-submit">Sign Up</button>
+            <button type="submit" className="su-submit" disabled={loading}>
+              {loading ? "Creating account..." : "Sign Up"}
+            </button>
             <Link to="/">Back to home</Link>
           </form>
         )}
