@@ -1,0 +1,181 @@
+
+.customer-details-page {
+  padding: 30px;
+  background: #f5f7fb;
+  min-height: 100vh;
+  color: #1e293b;
+}
+
+.details-header,
+.details-card-heading,
+.details-vehicle-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.details-header {
+  margin-bottom: 25px;
+}
+
+.details-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 1.5px;
+}
+
+.details-header h1 {
+  margin: 8px 0;
+  font-size: 30px;
+}
+
+.details-header p,
+.details-card-heading p {
+  color: #64748b;
+}
+
+.back-btn {
+  padding: 11px 18px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.details-card {
+  background: white;
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.details-card-heading {
+  margin-bottom: 25px;
+}
+
+.details-card-heading h2 {
+  margin: 0;
+}
+
+.read-only-tag {
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.details-field label {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.details-field p {
+  margin: 0;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  min-height: 20px;
+}
+
+.full-field {
+  grid-column: 1 / -1;
+}
+
+.details-field input,
+.details-field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+}
+
+.add-detail-vehicle-btn,
+.save-detail-vehicle-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 17px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.add-detail-vehicle-form {
+  background: #f8fafc;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.save-detail-vehicle-btn {
+  margin-top: 20px;
+}
+
+.save-detail-vehicle-btn:disabled {
+  opacity: 0.6;
+}
+
+.details-vehicle-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 18px;
+}
+
+.details-vehicle-heading {
+  margin-bottom: 20px;
+}
+
+.details-vehicle-heading h3 {
+  margin: 0;
+}
+
+.delete-detail-vehicle-btn {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.no-vehicles {
+  padding: 20px;
+  text-align: center;
+  color: #64748b;
+  background: #f8fafc;
+}
+
+@media (max-width: 650px) {
+  .customer-details-page {
+    padding: 16px;
+  }
+
+  .details-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-field {
+    grid-column: auto;
+  }
+}

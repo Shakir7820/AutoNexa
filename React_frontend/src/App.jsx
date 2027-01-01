@@ -3,6 +3,7 @@ import SignupAndLogin from "./components/SignupAndLogin";
 import SignUp from "./components/SignUp";
 import Login from "./components/Login";
 import Dashboard from "./components/Dashboard";
+
 import CustomersAndVehiclesInformation from "./Nevigations/CustomersAndVehiclesInformation";
 import Workshops from "./Nevigations/Workshops";
 import Employees from "./Nevigations/Employees";
@@ -11,6 +12,9 @@ import SpareParts from "./Nevigations/SpareParts";
 import Billing from "./Nevigations/Billing";
 import Report from "./Nevigations/Report";
 import Settings from "./Nevigations/Settings";
+
+import AddCustomer from "./Nevigations/CustomerAndvehicle/AddCustomer";
+import ViewCustomerDetail from "./Nevigations/CustomerAndvehicle/ViewCustomerDetail";
 
 const Home = () => {
   const navigate = useNavigate();
@@ -43,6 +47,11 @@ const App = () => (
       <Route path="/billing" element={<Billing/>} />
       <Route path="/reports" element={<Report/>} />
       <Route path="/settings" element={<Settings/>} />
+
+      /* =================================================== */
+      <Route path="/addCustomer" element={<AddCustomer/>}/>
+      <Route path="/customerDetails" element={<ViewCustomerDetail/>}/>
+
     </Routes>
   </BrowserRouter>
 );
