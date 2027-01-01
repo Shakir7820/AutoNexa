@@ -4,6 +4,13 @@ import SignUp from "./components/SignUp";
 import Login from "./components/Login";
 import Dashboard from "./components/Dashboard";
 import CustomersAndVehiclesInformation from "./Nevigations/CustomersAndVehiclesInformation";
+import Workshops from "./Nevigations/Workshops";
+import Employees from "./Nevigations/Employees";
+import ServiceBooking from "./Nevigations/ServiceBooking";
+import SpareParts from "./Nevigations/SpareParts";
+import Billing from "./Nevigations/Billing";
+import Report from "./Nevigations/Report";
+import Settings from "./Nevigations/Settings";
 
 const Home = () => {
   const navigate = useNavigate();
@@ -29,7 +36,13 @@ const App = () => (
 
       /* ========================================== */
       <Route path="/customersAndVehiclesInformation" element={<CustomersAndVehiclesInformation/>} />
-      
+      <Route path="/workshops" element={<Workshops/>} />
+      <Route path="/employees" element={<Employees/>} />
+      <Route path="/service-bookings" element={<ServiceBooking/>} />
+      <Route path="/spare-parts" element={<SpareParts/>}/>
+      <Route path="/billing" element={<Billing/>} />
+      <Route path="/reports" element={<Report/>} />
+      <Route path="/settings" element={<Settings/>} />
     </Routes>
   </BrowserRouter>
 );
